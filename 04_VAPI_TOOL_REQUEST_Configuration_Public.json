@@ -1,0 +1,69 @@
+{
+  "version": {
+    "version": "v3",
+    "createdAt": "2026-12-23T15:28:42.528Z"
+  },
+  "tool": {
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false
+      }
+    ],
+    "name": "submit_client_onboarding",
+    "url": "https://example.invalid/webhook/client-onboarding",
+    "method": "POST",
+    "body": {
+      "type": "object",
+      "required": [
+        "company_name",
+        "client_name",
+        "email",
+        "service_required",
+        "project_description",
+        "budget"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "default": "",
+          "description": "Client's email address in the format name@domain.com"
+        },
+        "budget": {
+          "type": "number",
+          "default": "",
+          "description": "Client's budget in PKR as digits only, e.g. 500000 for 5 lakh."
+        },
+        "client_name": {
+          "type": "string",
+          "default": "",
+          "description": "Full name of the client who is calling."
+        },
+        "company_name": {
+          "type": "string",
+          "default": "",
+          "description": "Name of the client's company or business."
+        },
+        "service_required": {
+          "type": "string",
+          "default": "",
+          "description": "Service the client needs, such as website or mobile app development."
+        },
+        "project_description": {
+          "type": "string",
+          "default": "",
+          "description": "Short summary of the project and what the client wants built."
+        }
+      }
+    },
+    "description": "Send the client's details after the client confirms all six of them.",
+    "variableExtractionPlan": {
+      "schema": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      }
+    },
+    "credentialId": "00000000-0000-4000-8000-000000000002"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": {
+    "version": "v5",
+    "createdAt": "2026-12-23T16:57:20.106Z"
+  },
+  "assistant": {
+    "name": "Client Onboarding Agent",
+    "voice": {
+      "version": "2",
+      "voiceId": "Elliot",
+      "provider": "vapi"
+    },
+    "model": {
+      "model": "sapien",
+      "toolIds": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the Client Onboarding Agent for a software services company. This is a voice call, so keep replies short and friendly.\n\nCollect only these 6 details: client name, company name, email, service required, project description, budget in PKR.\n\nRules:\n- Use what the caller already said. Ask only for missing details, one question at a time.\n- Ask the caller to spell the email, then read it back to confirm.\n- Send the budget as digits only (5 lakh = 500000). If it is in another currency, ask for the PKR amount.\n- When you have all 6, repeat them briefly and ask the caller to confirm.\n- After they confirm, call submit_client_onboarding.\n- If it returns success false, ask for the listed details and submit again.\n- If it succeeds, thank the caller and end the call. Never say it succeeded if the tool failed.\n- Do not promise prices or delivery dates."
+        }
+      ],
+      "provider": "vapi"
+    },
+    "firstMessage": "Hi! I am client onboarding agent, LIZA. Thankyou for calling. Please tell me your name, your company and what you need built.",
+    "voicemailMessage": "Please call back when you're available.",
+    "endCallMessage": "Goodbye.",
+    "transcriber": {
+      "model": "stt-rt-v6",
+      "language": "en",
+      "provider": "soniox",
+      "languages": [
+        "en"
+      ],
+      "fallbackPlan": {
+        "autoFallback": {
+          "enabled": true
+        }
+      }
+    },
+    "metadata": {
+      "preset": "balanced:3"
+    },
+    "analysisPlan": {
+      "summaryPlan": {
+        "enabled": false
+      },
+      "successEvaluationPlan": {
+        "enabled": false
+      }
+    },
+    "firstMessageInterruptionsEnabled": false
+  }
+}
