@@ -38,11 +38,19 @@ Client → VAPI → n8n Webhook → Validation → AI Classification → Airtabl
 
 All three production voice calls were successfully executed, with corresponding Airtable records, Notion project pages and Slack notifications generated automatically.
 
+## Security and Configuration Management
+
+The VAPI configuration files have been sanitized for public distribution. Live webhook URLs, credential identifiers and account-specific tool references have been replaced with placeholders to protect sensitive information.
+
+The original system prompts, model configurations, request schemas and automation logic remain intact. Users replicating this project must configure their own credentials and endpoints.
+
 ## Repository Contents
 
-- n8n Workflow JSON
-- Execution Evidence PDF
-- VAPI Agent Configuration Screenshots
+- **01 – n8n Workflow JSON:** Complete end-to-end client onboarding automation workflow.
+- **02 – Execution Evidence PDF:** Comprehensive documentation, configuration screenshots and successful production testing results.
+- **03 – VAPI Agent Configuration JSON (Public):** Voice agent configuration, system prompt, conversational rules and model settings.
+- **04 – VAPI Tool Request Configuration JSON (Public):** API request configuration, HTTP method and structured request body schema.
+- **README.md:** Project overview, workflow architecture, business rules, testing results and security practices.
 
 ## Project Status
 
